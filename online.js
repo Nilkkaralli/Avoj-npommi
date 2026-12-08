@@ -120,18 +120,18 @@ resume.onclick=async()=>{if(busy)return;busy=true;try{const saved=JSON.parse(loc
  const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary';toggle.id='vgRinkEffects';
  function label(){toggle.textContent='♪ HALLIN ÄÄNET: '+(enabled?'ON':'OFF');toggle.setAttribute('aria-pressed',String(enabled))}
  label();$('audio').insertAdjacentElement('afterend',toggle);
- function effect(kind,force=false){
+ async function effect(kind,force=false){
   if(!enabled)return;
   try{
-   const c=audioCtx();if(!force&&c.currentTime-last<.12)return;last=c.currentTime;
+   const c=await unlockAudio();if(!enabled)return;if(!force&&c.currentTime-last<.12)return;last=c.currentTime;
    const now=c.currentTime+.015,duration=kind==='ice'?.25:kind==='door'?.42:.18;
-   const master=c.createGain();master.gain.value=.12;master.connect(c.destination);
+   const master=c.createGain();master.gain.value=.32;master.connect(c.destination);
    const count=Math.ceil(c.sampleRate*duration),buffer=c.createBuffer(1,count,c.sampleRate),data=buffer.getChannelData(0);
    let smooth=0;for(let i=0;i<count;i++){const t=i/count;const white=Math.random()*2-1;smooth=.7*smooth+.3*white;data[i]=(kind==='ice'?white*.55+smooth*.45:smooth)*Math.sin(Math.PI*t)*(.7+.3*Math.sin(t*46));}
    const src=c.createBufferSource(),filter=c.createBiquadFilter(),ng=c.createGain();src.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(kind==='ice'?2500:kind==='door'?900:1300,now);filter.frequency.exponentialRampToValueAtTime(kind==='ice'?900:kind==='door'?430:600,now+duration);filter.Q.value=kind==='ice'?.9:2;ng.gain.value=kind==='ice'?.8:.35;src.connect(filter);filter.connect(ng);ng.connect(master);src.start(now);src.stop(now+duration);
    if(kind!=='ice'){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(kind==='door'?380:950,now);o.frequency.exponentialRampToValueAtTime(kind==='door'?125:310,now+duration);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.23,now+.025);g.gain.exponentialRampToValueAtTime(.001,now+duration);o.connect(g);g.connect(master);o.start(now);o.stop(now+duration+.01)}
    src.onended=()=>{try{src.disconnect();filter.disconnect();ng.disconnect();master.disconnect()}catch{}};
-  }catch{}
+  }catch(e){if(force){enabled=false;try{localStorage.setItem(key,'off')}catch{}label();soundError(e)}}
  }
  toggle.onclick=()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}label();if(enabled)effect('ice',true)};
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||['vgRinkEffects','audio','horn'].includes(b.id))return;const t=b.textContent.trim();if(b.dataset.go==='market'||/GM OFFICE|SIIRTO|KOKOONPANO/.test(t))effect('door');else if(b.dataset.go)effect('ice');else effect('click')},true);
