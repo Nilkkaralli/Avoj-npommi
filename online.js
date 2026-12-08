@@ -121,9 +121,9 @@ resume.onclick=async()=>{if(busy)return;busy=true;try{const saved=JSON.parse(loc
  function label(){toggle.textContent='♪ HALLIN ÄÄNET: '+(enabled?'ON':'OFF');toggle.setAttribute('aria-pressed',String(enabled))}
  label();$('audio').insertAdjacentElement('afterend',toggle);
  async function effect(kind,force=false){
-  if(!enabled)return;
+  if(!enabled||!audioAllowed()||!$('cloudGate')?.hidden)return;
   try{
-   const c=await unlockAudio();if(!enabled)return;if(!force&&c.currentTime-last<.12)return;last=c.currentTime;
+   const c=await unlockAudio();if(!enabled||!audioAllowed())return;if(!force&&c.currentTime-last<.12)return;last=c.currentTime;
    const now=c.currentTime+.015,duration=kind==='ice'?.25:kind==='door'?.42:.18;
    const master=c.createGain();master.gain.value=.32;master.connect(c.destination);
    const count=Math.ceil(c.sampleRate*duration),buffer=c.createBuffer(1,count,c.sampleRate),data=buffer.getChannelData(0);
@@ -134,7 +134,7 @@ resume.onclick=async()=>{if(busy)return;busy=true;try{const saved=JSON.parse(loc
   }catch(e){if(force){soundError(e)}}
  }
  toggle.onclick=()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}label();if(enabled)effect('ice',true)};
- document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||['vgRinkEffects','audio','horn','vgSound'].includes(b.id))return;const t=b.textContent.trim();if(b.dataset.go==='market'||/GM OFFICE|SIIRTO|KOKOONPANO/.test(t))effect('door');else if(b.dataset.go)effect('ice');else effect('click')},true);
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||['vgRinkEffects','audio','horn','vgSound','vgMasterMute','vgMasterMuteIntro','cloudLogout'].includes(b.id))return;const t=b.textContent.trim();if(b.dataset.go==='market'||/GM OFFICE|SIIRTO|KOKOONPANO/.test(t))effect('door');else if(b.dataset.go)effect('ice');else effect('click')},true);
 })();
 
 })();
