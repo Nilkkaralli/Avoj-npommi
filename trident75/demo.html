@@ -17,7 +17,7 @@
 .board-scroll.zoom .cell{min-height:80px}
 @media(max-width:770px){.board-scroll .grid{min-width:650px}.board-scroll.zoom .grid{min-width:860px}.cell{min-height:64px;font-size:18px}.board-scroll.zoom .cell{min-height:82px}}
 </style></head>
-<body><header><div><h1>TRIDENT 75</h1><small>SOLO DEMO · WAVE ENGINE / 3.2</small></div><button id="helpBtn" class="btn gray">OHJE ?</button></header>
+<body><header><div><h1>TRIDENT 75</h1><small>SOLO DEMO · WAVE ENGINE / 3.2</small></div><div style="display:flex;gap:8px;align-items:center"><button id="hapticBtn" class="btn gray" type="button" aria-pressed="true">VÄRINÄ ✓</button><button id="helpBtn" class="btn gray">OHJE ?</button></div></header>
 <main class="layout">
 <section class="card"><h2>3D OCEAN / WAVE ENGINE</h2><div class="scene" id="scene"><span class="scenelabel">LIVE 3D WAVE DEMO</span><div id="splash">💦</div></div>
 <div class="status" id="status">Aloita demo — pelaa tietokonetta vastaan.</div>
@@ -37,7 +37,7 @@
 <p class="muted">Vieritä suurennettua verkkoruudukkoa sivusuunnassa.</p><button class="btn gray" id="mine">OMAT LAIVAT / KOHTEET</button>
 </div>
 </section></main>
-<footer>TRIDENT 75 · DEMO · TIETOKONEVASTUSTAJAT · © 2026</footer>
+<footer>TRIDENT 75 · DEMO 3.2.1 · TIETOKONEVASTUSTAJAT · © 2026</footer>
 <script type="module">
 const $=id=>document.getElementById(id);
 const SIZES=[5,4,3,3,2], SHIP_NAMES=["M/S Märkä Sukka","S/S Silli-Salama","M/S Uppopulla","M/S Kapteeni Kumiankka","S/S Pohjan Pärske"];
@@ -48,7 +48,11 @@ function alive(p){return p.fleet.flat().some(c=>!p.shots.some(s=>s.cell===c))}
 function stats(i){const fired=players.flatMap(v=>v.shots.filter(q=>q.by===i));const hits=fired.filter(q=>q.hit).length;let sunk=0;for(const enemy of players){for(const ship of enemy.fleet){const hitsOnShip=enemy.shots.filter(q=>ship.includes(q.cell));if(hitsOnShip.length===ship.length&&hitsOnShip.at(-1)?.by===i)sunk++}}let winner=players.filter(alive).length===1?players.findIndex(alive):-1;return{hits,sunk,shots:fired.length,accuracy:fired.length?Math.round(hits*100/fired.length):0,points:10*hits+50*sunk+(winner===i?100:0)}}
 function nextTurn(){if(players.filter(alive).length<2){running=false;return}do{turn=(turn+1)%players.length}while(!alive(players[turn]))}
 function splash(){const s=$("splash");s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
-function vibration(kind){if(typeof navigator.vibrate!=="function")return false;try{return navigator.vibrate(kind==="sunk"?[40,50,180,60,220]:kind==="hit"?[45,60,220]:40)}catch{return false}}
+let hapticsOn=localStorage.getItem("trident_haptics")!=="off";
+function updateHapticButton(){const supported=typeof navigator.vibrate==="function";const b=$("hapticBtn");b.textContent=!supported?"VÄRINÄ EI TUETTU":hapticsOn?"VÄRINÄ ✓":"VÄRINÄ POIS";b.disabled=!supported;b.setAttribute("aria-pressed",String(hapticsOn&&supported));b.title=supported?"Vaihda värinä päälle tai pois":"Tämä selain ei tue värinää"}
+$("hapticBtn").onclick=()=>{hapticsOn=!hapticsOn;localStorage.setItem("trident_haptics",hapticsOn?"on":"off");if(!hapticsOn&&typeof navigator.vibrate==="function")navigator.vibrate(0);updateHapticButton()};
+updateHapticButton();
+function vibration(kind){if(!hapticsOn||typeof navigator.vibrate!=="function")return false;try{return navigator.vibrate(kind==="sunk"?[40,50,180,60,220]:kind==="hit"?[45,60,220]:40)}catch{return false}}
 function shoot(by,victim,cell){if(!running||turn!==by||by===victim||!alive(players[victim])||players[victim].shots.some(q=>q.cell===cell))return false;
 const hit=players[victim].fleet.flat().includes(cell);players[victim].shots.push({cell,hit,by});
 const sunk=hit&&players[victim].fleet.some(ship=>ship.includes(cell)&&ship.every(c=>players[victim].shots.some(q=>q.cell===c)));
