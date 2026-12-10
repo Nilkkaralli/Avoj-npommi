@@ -48,6 +48,7 @@ $("helpBtn").onclick=()=>{$("help").classList.toggle("hidden")};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(url());$("copy").textContent="KOPIOITU ✓"}catch(e){prompt("Kopioi kutsulinkki:",url())}};
 $("share").onclick=()=>{const text="⚓ TRIDENT 75 — Meritaistelu! Liity peliini: "+url();window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")};
 $("mine").onclick=()=>{own=!own;render()};$("zoomBoard").onclick=()=>{const enabled=$("boardScroll").classList.toggle("zoom");$("zoomBoard").textContent=enabled?"PIENENNÄ RUUTUA −":"SUURENNA RUUTUA +";$("zoomBoard").setAttribute("aria-pressed",String(enabled))};
+function vibration(kind){if(typeof navigator.vibrate!=="function")return false;try{return navigator.vibrate(kind==="sunk"?[40,50,180,60,220]:kind==="hit"?[45,60,220]:40)}catch{return false}}
 function splash(){const s=$("splash");s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
 async function refresh(){if(!room||!token||busy)return;try{const d=await call("state");const shots=JSON.stringify(d.players.map(p=>p.shots));if(state&&shots!==lastShots&&shots.length>lastShots.length)splash();lastShots=shots;state=d;render();clearError()}catch(e){error(e.message)}}
 const SHIP_NAMES=["M/S Märkä Sukka","S/S Silli-Salama","M/S Uppopulla","M/S Kapteeni Kumiankka","S/S Pohjan Pärske"];
@@ -67,7 +68,7 @@ $("boardTitle").textContent=own?"OMAT LAIVAT":target<0?"ODOTETAAN VASTUSTAJAA":(
 const chosen=own?me:target; if(chosen<0)return;
 const v=p[chosen];const cells=new Set((own?v.fleet||[]:[]).flat());const shots=new Map(v.shots.map(q=>[q.cell,q]));const active=ready&&!finished&&s.turn===me&&!own&&chosen!==me;
 const frag=document.createDocumentFragment();
-for(let c=0;c<100;c++){const b=document.createElement("button"),q=shots.get(c);b.className="cell"+(cells.has(c)?" own":"")+(q?(q.hit?" hit":" miss"):"");b.textContent=q?(q.hit?"✹":"·"):own&&cells.has(c)?"■":"";b.title=String.fromCharCode(65+c%10)+(Math.floor(c/10)+1);b.disabled=!active||shots.has(c);b.onclick=async()=>{if(busy)return;busy=true;try{const d=await call("fire",{target:chosen,cell:c});lastShots=JSON.stringify(d.players.map(p=>p.shots));state=d;if(d.players[chosen].shots.at(-1)?.hit)splash();render();clearError()}catch(e){error(e.message)}finally{busy=false}};frag.appendChild(b)}
+for(let c=0;c<100;c++){const b=document.createElement("button"),q=shots.get(c);b.className="cell"+(cells.has(c)?" own":"")+(q?(q.hit?" hit":" miss"):"");b.textContent=q?(q.hit?"✹":"·"):own&&cells.has(c)?"■":"";b.title=String.fromCharCode(65+c%10)+(Math.floor(c/10)+1);b.disabled=!active||shots.has(c);b.onclick=async()=>{if(busy)return;busy=true;try{const previousSunk=state?.scoreboard?.[state.me]?.sunk||0;const d=await call("fire",{target:chosen,cell:c});lastShots=JSON.stringify(d.players.map(p=>p.shots));state=d;const latest=d.players[chosen].shots.at(-1);const sunk=latest?.hit&&d.players[chosen].shots.filter(q=>q.hit).length>0&&d.scoreboard?.[d.me]?.sunk>(previousSunk||0);vibration(sunk?"sunk":latest?.hit?"hit":"fire");if(latest?.hit)splash();render();clearError()}catch(e){error(e.message)}finally{busy=false}};frag.appendChild(b)}
 $("board").replaceChildren(frag)
 }
 if(room){if(token){showRoom();refresh()}else{$("newRoom").classList.add("hidden");$("joinRoom").classList.remove("hidden")}}
