@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRIDENT 75 — ONLINE</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1b22;--panel:#d8d9d4;--ink:#17262b;--orange:#e56a27;--line:#739196}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf1ec;font:15px/1.45 system-ui,-apple-system,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{background:var(--panel);color:var(--ink);padding:16px 18px;display:flex;align-items:center;justify-content:space-between}h1{font-size:23px;margin:0;letter-spacing:3px}small{opacity:.7}.layout{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.card{background:#d5d7d2;color:var(--ink);border-radius:8px;padding:16px;box-shadow:0 10px 24px #0002}h2{font-size:16px;letter-spacing:2px;margin:0 0 12px}.scene{height:310px;position:relative;background:linear-gradient(#1b4653,#10242e);border-radius:6px;overflow:hidden}.scene canvas{display:block;width:100%;height:100%}.scenelabel{position:absolute;top:10px;left:12px;color:#b9d1d1;font-size:11px;letter-spacing:2px;pointer-events:none}.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;max-width:490px;margin:12px auto}.cell{aspect-ratio:1;border:1px solid #75979c;background:#214852;color:#e8f4f3;border-radius:2px;min-width:0;padding:0;font-size:14px}.cell:hover{background:#376d76}.cell.hit{background:#c66c42}.cell.miss{background:#476c80}.cell.own{background:#bccac7;color:#163d45}.cell.own.hit{background:#d48b5e}.btn{border:0;background:var(--orange);color:white;padding:13px 15px;border-radius:4px;font-weight:700;letter-spacing:1px}.btn.gray{background:#314b53}.btn:disabled{opacity:.35;cursor:not-allowed}input,select{width:100%;padding:12px;background:#fff;border:1px solid #aeb8b6;border-radius:4px;color:#102831;margin:6px 0 12px}.flex{display:flex;gap:10px;align-items:center}.flex>*{flex:1}.status{background:#edf0e9;padding:12px;border-radius:4px;margin:10px 0;white-space:pre-line}.muted{opacity:.65}.hidden{display:none!important}.targets button{padding:9px 10px;margin:0 6px 8px 0;border:1px solid #adc0bf;border-radius:3px;background:#ecf0ec;color:#153a42}.targets button.selected{background:#e56a27;color:white}.player{display:flex;justify-content:space-between;border-bottom:1px solid #a6b0ae;padding:6px 0}#splash{position:absolute;top:55%;left:50%;font-size:90px;transform:translate(-50%,-50%);pointer-events:none;opacity:0}#splash.show{animation:splash .9s ease-out}@keyframes splash{0%{opacity:0;transform:translate(-50%,-40%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-85%) scale(2.5)}}#error{background:#743628;color:white;border-radius:4px;padding:10px;margin:10px 0}.help{font-size:14px}footer{opacity:.7;text-align:center;padding:20px}@media(max-width:770px){.layout{grid-template-columns:1fr;padding:9px}.scene{height:240px}header{padding:12px}h1{font-size:19px}.card{padding:12px}.grid{gap:1px}.cell{font-size:12px}}
+</style></head>
+<body><header><div><h1>TRIDENT 75</h1><small>ONLINE · NAVAL SYSTEMS / 3.1</small></div><button id="helpBtn" class="btn gray">OHJE ?</button></header>
+<main class="layout">
+<section class="card"><h2>3D OCEAN / WAVE ENGINE</h2><div class="scene" id="scene"><span class="scenelabel">LIVE TACTICAL DISPLAY</span><div id="splash">💦</div></div>
+<div class="status" id="status">Aloita uusi peli tai liity kutsulinkistä.</div>
+<div id="players"></div><div id="error" class="hidden"></div>
+<div id="help" class="help hidden"><h2>PELIOHJE</h2><p>1. Luo huone kahdelle tai kolmelle ihmiselle.<br>2. Jaa kutsulinkki WhatsAppissa.<br>3. Kaveri avaa linkin ja kirjoittaa nimensä.<br>4. Valitse vastustaja, sitten ruutu A1–J10 ja laukaise omalla vuorollasi.<br>5. Kaikki viisi alusta (5, 4, 3, 3 ja 2 ruutua) on upotettava. Viimeinen jäljellä oleva laivasto voittaa.</p><p>Jokaisella pelaajalla on oma salainen laivasto. Torpedon osuma näkyy ruudukossa. Peli päivittyy automaattisesti noin kolmen sekunnin välein.</p></div></section>
+<section class="card">
+<div id="entry"><h2>PELAA IHMISTÄ VASTAAN</h2><label>OMA NIMI</label><input id="name" maxlength="30" placeholder="Kirjoita etunimesi" autocomplete="nickname">
+<div id="newRoom"><label>PELAAJIEN MÄÄRÄ</label><select id="count"><option value="2">02 — minä + yksi pelaaja</option><option value="3">03 — minä + kaksi pelaajaa</option></select><button class="btn" id="create">LUO PELIHUONE</button></div>
+<div id="joinRoom" class="hidden"><p>Sinut on kutsuttu peliin. Kirjoita nimesi ja liity mukaan.</p><button class="btn" id="join">LIITY PELIIN</button></div></div>
+<div id="game" class="hidden"><h2>PELITILANNE</h2><div class="flex"><button id="share" class="btn">JAA WHATSAPPISSA</button><button id="copy" class="btn gray">KOPIOI LINKKI</button></div>
+<p class="muted" id="roomline"></p><h2>VALITSE VASTUSTAJA</h2><div id="targets" class="targets"></div>
+<h2 id="boardTitle">KOHTEEN RUUDUT</h2><div id="board" class="grid"></div><button class="btn" id="mine">OMAT LAIVAT / KOHTEET</button></div>
+</section></main>
+<footer>TRIDENT 75 · vain kutsutuille · © 2026</footer>
+<script type="module">
+const API="https://odbdudcmyrgopmlvpksn.supabase.co/functions/v1/trident-api";
+const $=id=>document.getElementById(id);
+let room=new URL(location.href).searchParams.get("room"),token=room?localStorage.getItem("trident_"+room):null;
+let state=null,target=-1,own=false,busy=false,lastShots="",waveTick=0;
+function error(t){$("error").textContent=t;$("error").classList.remove("hidden")}
+function clearError(){$("error").classList.add("hidden")}
+async function call(action,extra={}){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,id:room,token,...extra})});const j=await r.json();if(!r.ok)throw Error(j.error||"Verkkovirhe");return j}
+function url(){return location.origin+location.pathname+"?room="+encodeURIComponent(room)}
+function showRoom(){document.querySelector("#entry").classList.add("hidden");$("game").classList.remove("hidden");$("roomline").textContent="HUONE "+room.slice(0,8).toUpperCase()}
+async function init(action){const name=$("name").value.trim();if(!name){error("Kirjoita ensin nimesi.");return}busy=true;clearError();try{const data=await call(action,{name,count:Number($("count").value)});room=data.id;token=data.token;localStorage.setItem("trident_"+room,token);history.replaceState(null,"",url());showRoom();await refresh()}catch(e){error(e.message)}finally{busy=false}}
+$("create").onclick=()=>init("create");$("join").onclick=()=>init("join");
+$("helpBtn").onclick=()=>{$("help").classList.toggle("hidden")};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(url());$("copy").textContent="KOPIOITU ✓"}catch(e){prompt("Kopioi kutsulinkki:",url())}};
+$("share").onclick=()=>{const text="⚓ TRIDENT 75 — Meritaistelu! Liity peliini: "+url();window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")};
+$("mine").onclick=()=>{own=!own;render()};
+function splash(){const s=$("splash");s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
+async function refresh(){if(!room||!token||busy)return;try{const d=await call("state");const shots=JSON.stringify(d.players.map(p=>p.shots));if(state&&shots!==lastShots&&shots.length>lastShots.length)splash();lastShots=shots;state=d;render();clearError()}catch(e){error(e.message)}}
+function render(){
+if(!state)return;const s=state,p=s.players;showRoom();
+$("players").replaceChildren(...p.map((v,i)=>{const a=document.createElement("div");a.className="player";a.textContent=(i===s.me?"⚓ ":"") + v.name + (v.alive?" · LAIVASTO":" · UPOTETTU");return a}));
+const ready=p.length===s.count,me=s.me,finished=s.winner!==null;
+$("status").textContent= !ready?"Odotetaan pelaajia: "+p.length+"/"+s.count+"\nJaa kutsulinkki kaverille.":finished?"PELI PÄÄTTYI! Voittaja: "+p[s.winner].name:s.turn===me?"SINUN VUOROSI · valitse vastustaja ja laukaise.":"Odotetaan vuoroa: "+p[s.turn].name;
+if(target<0||target>=p.length||target===me||!p[target].alive)target=p.findIndex((v,i)=>i!==me&&v.alive);
+$("targets").replaceChildren(...p.map((v,i)=>{const b=document.createElement("button");b.textContent=v.name;b.disabled=i===me||!v.alive;b.className=(i===target&&!own)?"selected":"";b.onclick=()=>{target=i;own=false;render()};return b}));
+$("boardTitle").textContent=own?"OMAT LAIVAT":target<0?"ODOTETAAN VASTUSTAJAA":("TORPEDOT → "+p[target].name.toUpperCase());
+const chosen=own?me:target; if(chosen<0)return;
+const v=p[chosen];const cells=new Set((own?v.fleet||[]:[]).flat());const shots=new Map(v.shots.map(q=>[q.cell,q]));const active=ready&&!finished&&s.turn===me&&!own&&chosen!==me;
+const frag=document.createDocumentFragment();
+for(let c=0;c<100;c++){const b=document.createElement("button"),q=shots.get(c);b.className="cell"+(cells.has(c)?" own":"")+(q?(q.hit?" hit":" miss"):"");b.textContent=q?(q.hit?"✹":"·"):own&&cells.has(c)?"■":"";b.title=String.fromCharCode(65+c%10)+(Math.floor(c/10)+1);b.disabled=!active||shots.has(c);b.onclick=async()=>{if(busy)return;busy=true;try{const d=await call("fire",{target:chosen,cell:c});lastShots=JSON.stringify(d.players.map(p=>p.shots));state=d;if(d.players[chosen].shots.at(-1)?.hit)splash();render();clearError()}catch(e){error(e.message)}finally{busy=false}};frag.appendChild(b)}
+$("board").replaceChildren(frag)
+}
+if(room){if(token){showRoom();refresh()}else{$("newRoom").classList.add("hidden");$("joinRoom").classList.remove("hidden")}}
+setInterval(refresh,3200);
+// REAL 3D SCENE — Three.js with animated ocean geometry, hulls and water.
+const sceneHost=$("scene");
+try{
+const T=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(sceneHost.clientWidth,sceneHost.clientHeight);renderer.outputColorSpace=T.SRGBColorSpace;sceneHost.prepend(renderer.domElement);
+const scene=new T.Scene();scene.fog=new T.Fog(0x163b4b,22,65);scene.background=new T.Color(0x174756);
+const camera=new T.PerspectiveCamera(44,sceneHost.clientWidth/sceneHost.clientHeight,.1,100);camera.position.set(13,11,18);camera.lookAt(0,0,0);
+scene.add(new T.HemisphereLight(0xc9e6f4,0x263e48,2.4));
+const light=new T.DirectionalLight(0xffdfb8,2.5);light.position.set(-5,15,7);scene.add(light);
+const geo=new T.PlaneGeometry(45,45,90,90);geo.rotateX(-Math.PI/2);const water=new T.Mesh(geo,new T.MeshStandardMaterial({color:0x1b6775,metalness:.4,roughness:.27,transparent:true,opacity:.9,side:T.DoubleSide}));scene.add(water);const pos=geo.attributes.position;
+const fleetGroup=new T.Group();scene.add(fleetGroup);
+function boat(x,z,scale,col){const g=new T.Group();const mat=new T.MeshStandardMaterial({color:col,metalness:.7,roughness:.29});const hull=new T.Mesh(new T.BoxGeometry(1.3*scale,.35*scale,3.8*scale),mat);hull.position.y=.4*scale;g.add(hull);const bow=new T.Mesh(new T.ConeGeometry(.65*scale,1.4*scale,4),mat);bow.rotation.x=Math.PI/2;bow.position.set(0,.4*scale,-2.4*scale);g.add(bow);const tower=new T.Mesh(new T.BoxGeometry(.8*scale,.6*scale,1.2*scale),mat);tower.position.set(0,.9*scale,.1*scale);g.add(tower);const mast=new T.Mesh(new T.CylinderGeometry(.025,.025,1.2,8),mat);mast.position.set(0,1.65*scale,.1*scale);g.add(mast);g.position.set(x,0,z);fleetGroup.add(g);return g}
+const boats=[boat(-5,-1,1.05,0xbec5c3),boat(2,2,.8,0x899ca1),boat(6,-4,1.2,0xaab5b5)];
+const grid=new T.GridHelper(16,10,0x80b9bd,0x70adb0);grid.position.y=.13;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+function animate(ms){requestAnimationFrame(animate);const t=ms*.001;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,Math.sin(x*.65+t*1.5)*.24+Math.cos(z*.75-t*1.1)*.19+Math.sin((x+z)*.34+t)*.12)}pos.needsUpdate=true;geo.computeVertexNormals();boats.forEach((g,i)=>{g.position.y=Math.sin(t*1.6+i*2)*.24;g.rotation.z=Math.sin(t*1.2+i)*.04;g.rotation.x=Math.cos(t*1.4+i)*.03});grid.position.y=.11+Math.sin(t*1.4)*.06;renderer.render(scene,camera)}requestAnimationFrame(animate);
+window.addEventListener("resize",()=>{const w=sceneHost.clientWidth,h=sceneHost.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});
+}catch(e){const t=document.createElement("p");t.style.cssText="position:absolute;bottom:0;padding:10px;color:#fff";t.textContent="3D-grafiikka ei latautunut; peliruudukko toimii silti.";sceneHost.appendChild(t)}
+</script></body></html>
