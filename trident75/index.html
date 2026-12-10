@@ -17,7 +17,7 @@
 .board-scroll.zoom .cell{min-height:80px}
 @media(max-width:770px){.board-scroll .grid{min-width:650px}.board-scroll.zoom .grid{min-width:860px}.cell{min-height:64px;font-size:18px}.board-scroll.zoom .cell{min-height:82px}}
 </style></head>
-<body><header><div><h1>TRIDENT 75</h1><small>ONLINE · NAVAL SYSTEMS / 3.1</small></div><button id="helpBtn" class="btn gray">OHJE ?</button></header>
+<body><header><div><h1>TRIDENT 75</h1><small>ONLINE · NAVAL SYSTEMS / 3.1.5</small></div><div style="display:flex;gap:8px;align-items:center"><button id="hapticBtn" class="btn gray" type="button" aria-pressed="true">VÄRINÄ ✓</button><button id="helpBtn" class="btn gray">OHJE ?</button></div></header>
 <main class="layout">
 <section class="card"><h2>3D OCEAN / WAVE ENGINE</h2><div class="scene" id="scene"><span class="scenelabel">LIVE TACTICAL DISPLAY</span><div id="splash">💦</div></div>
 <div class="status" id="status">Aloita uusi peli tai liity kutsulinkistä.</div>
@@ -48,7 +48,11 @@ $("helpBtn").onclick=()=>{$("help").classList.toggle("hidden")};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(url());$("copy").textContent="KOPIOITU ✓"}catch(e){prompt("Kopioi kutsulinkki:",url())}};
 $("share").onclick=()=>{const text="⚓ TRIDENT 75 — Meritaistelu! Liity peliini: "+url();window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")};
 $("mine").onclick=()=>{own=!own;render()};$("zoomBoard").onclick=()=>{const enabled=$("boardScroll").classList.toggle("zoom");$("zoomBoard").textContent=enabled?"PIENENNÄ RUUTUA −":"SUURENNA RUUTUA +";$("zoomBoard").setAttribute("aria-pressed",String(enabled))};
-function vibration(kind){if(typeof navigator.vibrate!=="function")return false;try{return navigator.vibrate(kind==="sunk"?[40,50,180,60,220]:kind==="hit"?[45,60,220]:40)}catch{return false}}
+let hapticsOn=localStorage.getItem("trident_haptics")!=="off";
+function updateHapticButton(){const supported=typeof navigator.vibrate==="function";const b=$("hapticBtn");b.textContent=!supported?"VÄRINÄ EI TUETTU":hapticsOn?"VÄRINÄ ✓":"VÄRINÄ POIS";b.disabled=!supported;b.setAttribute("aria-pressed",String(hapticsOn&&supported));b.title=supported?"Vaihda värinä päälle tai pois":"Tämä selain ei tue värinää"}
+$("hapticBtn").onclick=()=>{hapticsOn=!hapticsOn;localStorage.setItem("trident_haptics",hapticsOn?"on":"off");if(!hapticsOn&&typeof navigator.vibrate==="function")navigator.vibrate(0);updateHapticButton()};
+updateHapticButton();
+function vibration(kind){if(!hapticsOn||typeof navigator.vibrate!=="function")return false;try{return navigator.vibrate(kind==="sunk"?[40,50,180,60,220]:kind==="hit"?[45,60,220]:40)}catch{return false}}
 function splash(){const s=$("splash");s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
 async function refresh(){if(!room||!token||busy)return;try{const d=await call("state");const shots=JSON.stringify(d.players.map(p=>p.shots));if(state&&shots!==lastShots&&shots.length>lastShots.length)splash();lastShots=shots;state=d;render();clearError()}catch(e){error(e.message)}}
 const SHIP_NAMES=["M/S Märkä Sukka","S/S Silli-Salama","M/S Uppopulla","M/S Kapteeni Kumiankka","S/S Pohjan Pärske"];
