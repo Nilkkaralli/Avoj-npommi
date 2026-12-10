@@ -53,7 +53,7 @@ const hit=players[victim].fleet.flat().includes(cell);players[victim].shots.push
 function enemyChoice(i){const candidates=players.map((v,j)=>({v,j})).filter(o=>o.j!==i&&alive(o.v));if(!candidates.length)return null;const t=candidates[rand(candidates.length)];const used=new Set(t.v.shots.map(q=>q.cell));
 const hits=t.v.shots.filter(q=>q.hit&&!t.v.fleet.some(ship=>ship.every(c=>t.v.shots.some(s=>s.cell===c))&&ship.includes(q.cell)));
 const options=[];for(const q of hits){const x=q.cell%10,y=Math.floor(q.cell/10);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<10&&ny>=0&&ny<10&&!used.has(ny*10+nx))options.push(ny*10+nx)}}
-const free=Array.from({length:100},(_,j)=>j).filter(c=>!used.has(c));const cell=(options.length&&Math.random()<.75?options:free)[rand((options.length&&Math.random()<.75?options:free).length)];return{target:t.j,cell:free.includes(cell)?cell:free[rand(free.length)]}}
+const free=Array.from({length:100},(_,j)=>j).filter(c=>!used.has(c));const pool=options.length&&Math.random()<.75?options:free;const cell=pool[rand(pool.length)];return{target:t.j,cell}}
 function scheduleBots(){if(!running||turn===0)return;const id=gameId;setTimeout(()=>{if(id!==gameId||!running||turn===0)return;const choice=enemyChoice(turn);if(choice)shoot(turn,choice.target,choice.cell);render();scheduleBots()},700)}
 function render(){
 if(!players.length)return;const finished=players.filter(alive).length===1;const winner=finished?players.findIndex(alive):-1;
