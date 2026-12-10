@@ -29,7 +29,7 @@ function clearError(){$("error").classList.add("hidden")}
 async function call(action,extra={}){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,id:room,token,...extra})});const j=await r.json();if(!r.ok)throw Error(j.error||"Verkkovirhe");return j}
 function url(){return location.origin+location.pathname+"?room="+encodeURIComponent(room)}
 function showRoom(){document.querySelector("#entry").classList.add("hidden");$("game").classList.remove("hidden");$("roomline").textContent="HUONE "+room.slice(0,8).toUpperCase()}
-async function init(action){const name=$("name").value.trim();if(!name){error("Kirjoita ensin nimesi.");return}[object Object],{name,count:Number($("count").value)});room=data.id;token=data.token;localStorage.setItem("trident_"+room,token);history.replaceState(null,"",url());showRoom();await refresh()}catch(e){error(e.message)}finally{busy=false;await refresh()}}
+async function init(action){const name=$("name").value.trim();if(!name){error("Kirjoita ensin nimesi.");return}busy=true;clearError();try{const data=await call(action,{name,count:Number($("count").value)});room=data.id;token=data.token;localStorage.setItem("trident_"+room,token);history.replaceState(null,"",url());showRoom();await refresh()}catch(e){error(e.message)}finally{busy=false;await refresh()}}
 $("create").onclick=()=>init("create");$("join").onclick=()=>init("join");
 $("helpBtn").onclick=()=>{$("help").classList.toggle("hidden")};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(url());$("copy").textContent="KOPIOITU ✓"}catch(e){prompt("Kopioi kutsulinkki:",url())}};
