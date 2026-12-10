@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRIDENT 75 — DEMO</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1b22;--panel:#d8d9d4;--ink:#17262b;--orange:#e56a27;--line:#739196}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf1ec;font:15px/1.45 system-ui,-apple-system,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{background:var(--panel);color:var(--ink);padding:16px 18px;display:flex;align-items:center;justify-content:space-between}h1{font-size:23px;margin:0;letter-spacing:3px}small{opacity:.7}.layout{max-width:1460px;margin:auto;padding:16px;display:grid;grid-template-columns:0.85fr 1.4fr;gap:14px}.card{background:#d5d7d2;color:var(--ink);border-radius:8px;padding:16px;box-shadow:0 10px 24px #0002}h2{font-size:16px;letter-spacing:2px;margin:0 0 12px}.scene{height:310px;position:relative;background:linear-gradient(#1b4653,#10242e);border-radius:6px;overflow:hidden}.scene canvas{display:block;width:100%;height:100%}.scenelabel{position:absolute;top:10px;left:12px;color:#b9d1d1;font-size:11px;letter-spacing:2px;pointer-events:none}.board-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:2px solid #71898b;border-radius:5px;background:#d6e0df;padding:5px}.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;width:100%;max-width:1100px;margin:4px auto}.board-scroll .grid{min-width:560px}.board-scroll.zoom .grid{min-width:760px}.board-scroll.zoom .cell{min-height:75px}.cell{touch-action:manipulation}.cell{aspect-ratio:1;min-height:55px;border:1px solid #75979c;background:#214852;color:#e8f4f3;border-radius:2px;min-width:0;padding:0;font-size:14px}.shipnames{margin-top:12px;background:#edf0e9;padding:12px;border-radius:4px}.shipnames h3{margin:0 0 8px;letter-spacing:1.5px;font-size:13px}.shipnames .ship{padding:5px 0;border-bottom:1px solid #cbd4ce;display:flex;justify-content:space-between;font-size:13px}.cell:hover{background:#376d76}.cell.hit{background:#c66c42}.cell.miss{background:#476c80}.cell.own{background:#bccac7;color:#163d45}.cell.own.hit{background:#d48b5e}.btn{border:0;background:var(--orange);color:white;padding:13px 15px;border-radius:4px;font-weight:700;letter-spacing:1px}.btn.gray{background:#314b53}.btn:disabled{opacity:.35;cursor:not-allowed}input,select{width:100%;padding:12px;background:#fff;border:1px solid #aeb8b6;border-radius:4px;color:#102831;margin:6px 0 12px}.flex{display:flex;gap:10px;align-items:center}.flex>*{flex:1}.status{background:#edf0e9;padding:12px;border-radius:4px;margin:10px 0;white-space:pre-line}.muted{opacity:.65}.hidden{display:none!important}.targets button{padding:9px 10px;margin:0 6px 8px 0;border:1px solid #adc0bf;border-radius:3px;background:#ecf0ec;color:#153a42}.targets button.selected{background:#e56a27;color:white}.player{display:flex;justify-content:space-between;border-bottom:1px solid #a6b0ae;padding:6px 0}.scoreboard{margin:12px 0;padding:12px;background:#eef0e9;border-radius:4px}.scoreboard h3{margin:0 0 8px;letter-spacing:1.5px;font-size:13px}.scoreline{display:grid;grid-template-columns:1.25fr repeat(5,1fr);gap:4px;padding:7px 0;border-bottom:1px solid #ccd3ce;font-size:12px}.scoreline strong{font-size:14px}.scoreline span:not(:first-child){text-align:right}#splash{position:absolute;top:55%;left:50%;font-size:90px;transform:translate(-50%,-50%);pointer-events:none;opacity:0}#splash.show{animation:splash .9s ease-out}@keyframes splash{0%{opacity:0;transform:translate(-50%,-40%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-85%) scale(2.5)}}#error{background:#743628;color:white;border-radius:4px;padding:10px;margin:10px 0}.help{font-size:14px}footer{opacity:.7;text-align:center;padding:20px}@media(max-width:770px){.layout{grid-template-columns:1fr;padding:9px}.scene{height:240px}header{padding:12px}h1{font-size:19px}.card{padding:12px}.grid{gap:1px}.cell{font-size:17px;min-height:54px}.board-scroll .grid{min-width:570px}.board-scroll.zoom .grid{min-width:790px}.board-scroll.zoom .cell{min-height:78px}}
+
+/* TRIDENT 75 WAVE 3.1.4 — contrasting tactical grid */
+.board-scroll{border:3px solid #54777b;background:#c5d6d5;padding:8px;box-shadow:inset 0 0 0 2px #87aaad}
+.board-scroll .grid{min-width:620px;gap:4px}
+.board-scroll.zoom .grid{min-width:840px}
+.cell{min-height:62px;border:2px solid #9dc3c9;background:linear-gradient(180deg,#326873,#163e48);color:#f4faf9;border-radius:4px;font-size:18px;font-weight:700;box-shadow:inset 0 0 0 1px #abcfd0,0 1px 3px #0004}
+.cell:hover{background:#356e79}
+.cell.hit{background:#b9572c;border-color:#ffc39b;color:white}
+.cell.miss{background:#55798b;border-color:#b6cfda}
+.cell.own{background:#b7cecb;border-color:#799f9e;color:#12383e}
+.cell.own.hit{background:#d78c62;border-color:#f6bf9a}
+.board-scroll.zoom .cell{min-height:80px}
+@media(max-width:770px){.board-scroll .grid{min-width:650px}.board-scroll.zoom .grid{min-width:860px}.cell{min-height:64px;font-size:18px}.board-scroll.zoom .cell{min-height:82px}}
+</style></head>
+<body><header><div><h1>TRIDENT 75</h1><small>SOLO DEMO · WAVE ENGINE / 3.2</small></div><button id="helpBtn" class="btn gray">OHJE ?</button></header>
+<main class="layout">
+<section class="card"><h2>3D OCEAN / WAVE ENGINE</h2><div class="scene" id="scene"><span class="scenelabel">LIVE 3D WAVE DEMO</span><div id="splash">💦</div></div>
+<div class="status" id="status">Aloita demo — pelaa tietokonetta vastaan.</div>
+<div id="players"></div><div id="ships" class="shipnames"></div><div id="scoreboard" class="scoreboard"></div><div id="error" class="hidden"></div>
+<div id="help" class="help hidden"><h2>PELIOHJE</h2><p>Kirjoita nimi ja valitse kaksi tai kolme pelaajaa. Paina ALOITA DEMO. Vuorollasi valitse vastustaja ja ruutu. Tietokone ampuu takaisin. Osuma +10, upotus +50, voitto +100 pistettä. Viimeinen jäljellä oleva laivasto voittaa.</p><p>Painamalla OMAT LAIVAT näet omat paattisi ja niihin tulleet osumat. Voit vaihtaa pelimuotoa aloittamalla uuden pelin.</p></div></section>
+<section class="card">
+<div id="entry"><h2>PELAA TIETOKONETTA VASTAAN</h2>
+<label>OMA NIMI</label><input id="name" maxlength="30" value="Kapteeni" placeholder="Kapteenin nimi">
+<label>PELAAJIEN MÄÄRÄ</label>
+<select id="count"><option value="2">02 — minä + yksi tietokone</option><option value="3">03 — minä + kaksi tietokonetta</option></select>
+<button class="btn" id="create">ALOITA DEMO</button>
+<p class="muted">Tämä demo toimii omassa selaimessasi, ilman pelikutsua tai kirjautumista.</p></div>
+<div id="game" class="hidden"><h2>PELITILANNE</h2><button class="btn" id="restart">UUSI PELI</button>
+<h2>VALITSE VASTUSTAJA</h2><div id="targets" class="targets"></div>
+<div class="flex"><h2 id="boardTitle">KOHTEEN RUUDUT</h2><button class="btn gray" id="zoomBoard" type="button" aria-pressed="false">SUURENNA RUUTUA +</button></div>
+<div id="boardScroll" class="board-scroll"><div id="board" class="grid"></div></div>
+<p class="muted">Vieritä suurennettua verkkoruudukkoa sivusuunnassa.</p><button class="btn gray" id="mine">OMAT LAIVAT / KOHTEET</button>
+</div>
+</section></main>
+<footer>TRIDENT 75 · DEMO · TIETOKONEVASTUSTAJAT · © 2026</footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+const SIZES=[5,4,3,3,2], SHIP_NAMES=["M/S Märkä Sukka","S/S Silli-Salama","M/S Uppopulla","M/S Kapteeni Kumiankka","S/S Pohjan Pärske"];
+let players=[],turn=0,target=1,own=false,running=false,locked=false,gameId=0;
+const rand=n=>Math.floor(Math.random()*n);
+function fleet(){const occupied=new Set();return SIZES.map(n=>{for(let k=0;k<2000;k++){const x=rand(10),y=rand(10),h=Math.random()<.5;if((h?x:y)+n>10)continue;const cells=Array.from({length:n},(_,i)=>(y+(h?0:i))*10+x+(h?i:0));if(cells.every(c=>!occupied.has(c))){cells.forEach(c=>occupied.add(c));return cells}}throw Error("Laivaston luonti ei onnistunut")})}
+function alive(p){return p.fleet.flat().some(c=>!p.shots.some(s=>s.cell===c))}
+function stats(i){const fired=players.flatMap(v=>v.shots.filter(q=>q.by===i));const hits=fired.filter(q=>q.hit).length;let sunk=0;for(const enemy of players){for(const ship of enemy.fleet){const hitsOnShip=enemy.shots.filter(q=>ship.includes(q.cell));if(hitsOnShip.length===ship.length&&hitsOnShip.at(-1)?.by===i)sunk++}}let winner=players.filter(alive).length===1?players.findIndex(alive):-1;return{hits,sunk,shots:fired.length,accuracy:fired.length?Math.round(hits*100/fired.length):0,points:10*hits+50*sunk+(winner===i?100:0)}}
+function nextTurn(){if(players.filter(alive).length<2){running=false;return}do{turn=(turn+1)%players.length}while(!alive(players[turn]))}
+function splash(){const s=$("splash");s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
+function shoot(by,victim,cell){if(!running||turn!==by||by===victim||!alive(players[victim])||players[victim].shots.some(q=>q.cell===cell))return false;
+const hit=players[victim].fleet.flat().includes(cell);players[victim].shots.push({cell,hit,by});if(hit)splash();nextTurn();return true}
+function enemyChoice(i){const candidates=players.map((v,j)=>({v,j})).filter(o=>o.j!==i&&alive(o.v));if(!candidates.length)return null;const t=candidates[rand(candidates.length)];const used=new Set(t.v.shots.map(q=>q.cell));
+const hits=t.v.shots.filter(q=>q.hit&&!t.v.fleet.some(ship=>ship.every(c=>t.v.shots.some(s=>s.cell===c))&&ship.includes(q.cell)));
+const options=[];for(const q of hits){const x=q.cell%10,y=Math.floor(q.cell/10);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<10&&ny>=0&&ny<10&&!used.has(ny*10+nx))options.push(ny*10+nx)}}
+const free=Array.from({length:100},(_,j)=>j).filter(c=>!used.has(c));const cell=(options.length&&Math.random()<.75?options:free)[rand((options.length&&Math.random()<.75?options:free).length)];return{target:t.j,cell:free.includes(cell)?cell:free[rand(free.length)]}}
+function scheduleBots(){if(!running||turn===0)return;const id=gameId;setTimeout(()=>{if(id!==gameId||!running||turn===0)return;const choice=enemyChoice(turn);if(choice)shoot(turn,choice.target,choice.cell);render();scheduleBots()},700)}
+function render(){
+if(!players.length)return;const finished=players.filter(alive).length===1;const winner=finished?players.findIndex(alive):-1;
+$("status").textContent=finished?(winner===0?"VOITIT! 🎉":"TIETOKONE VOITTI · "+players[winner].name):turn===0?"SINUN VUOROSI · valitse vastustaja ja ruutu.":"TIETOKONEEN VUORO · "+players[turn].name;
+$("players").replaceChildren(...players.map((v,i)=>{const a=document.createElement("div");a.className="player";a.textContent=(i===0?"⚓ ":"")+" "+v.name+(alive(v)?" · mukana":" · upotettu");return a}));
+const sc=$("scoreboard");sc.replaceChildren();let h=document.createElement("h3");h.textContent="PISTEET · OSUMA +10 · UPOTUS +50 · VOITTO +100";sc.appendChild(h);
+const label=document.createElement("div");label.className="scoreline";label.innerHTML="<span>PELAAJA</span><span>PISTEET</span><span>OSUMAT</span><span>UPOT.</span><span>LAUK.</span><span>%</span>";sc.appendChild(label);
+players.map((p,i)=>({name:p.name,...stats(i)})).sort((a,b)=>b.points-a.points).forEach(v=>{const el=document.createElement("div");el.className="scoreline";for(const t of [v.name,v.points,v.hits,v.sunk,v.shots,v.accuracy+"%"]){const span=document.createElement("span");span.textContent=t;el.appendChild(span)}sc.appendChild(el)});
+const ships=$("ships");ships.replaceChildren();const sh=document.createElement("h3");sh.textContent="OMAN LAIVASTON PAATIT";ships.appendChild(sh);players[0].fleet.forEach((v,j)=>{const a=document.createElement("div");a.className="ship";a.textContent=SHIP_NAMES[j]+" · "+v.length+" ruutua · "+(v.every(c=>players[0].shots.some(q=>q.cell===c))?"UPOTETTU":"VESILLÄ");ships.appendChild(a)});
+if(target<1||target>=players.length||!alive(players[target]))target=players.findIndex((v,i)=>i>0&&alive(v));
+$("targets").replaceChildren(...players.slice(1).map((v,i)=>{const b=document.createElement("button");b.textContent=v.name;b.disabled=!alive(v);b.className=i+1===target&&!own?"selected":"";b.onclick=()=>{target=i+1;own=false;render()};return b}));
+const chosen=own?0:target;if(chosen<0)return;const p=players[chosen];$("boardTitle").textContent=own?"OMAT LAIVAT":"TORPEDOT → "+p.name.toUpperCase();
+const occupied=new Set(own?p.fleet.flat():[]), shots=new Map(p.shots.map(q=>[q.cell,q]));const frag=document.createDocumentFragment();
+for(let c=0;c<100;c++){const b=document.createElement("button"),q=shots.get(c);b.className="cell"+(occupied.has(c)?" own":"")+(q?(q.hit?" hit":" miss"):"");b.textContent=q?(q.hit?"✹":"·"):own&&occupied.has(c)?"■":"";b.title=String.fromCharCode(65+c%10)+(Math.floor(c/10)+1);b.disabled=!running||turn!==0||own||shots.has(c);b.onclick=()=>{if(shoot(0,chosen,c)){render();scheduleBots()}};frag.appendChild(b)}
+$("board").replaceChildren(frag)}
+function start(){gameId++;const name=$("name").value.trim().slice(0,30)||"Kapteeni";const count=Number($("count").value);players=Array.from({length:count},(_,i)=>({name:i===0?name:"Konekapteeni "+i,fleet:fleet(),shots:[]}));target=1;turn=0;own=false;running=true;$("entry").classList.add("hidden");$("game").classList.remove("hidden");render()}
+$("create").onclick=start;$("restart").onclick=()=>{$("entry").classList.remove("hidden");$("game").classList.add("hidden");running=false;gameId++;players=[];$("status").textContent="Aloita uusi demo."};
+$("mine").onclick=()=>{own=!own;render()};$("zoomBoard").onclick=()=>{const enabled=$("boardScroll").classList.toggle("zoom");$("zoomBoard").textContent=enabled?"PIENENNÄ RUUTUA −":"SUURENNA RUUTUA +";$("zoomBoard").setAttribute("aria-pressed",String(enabled))};
+$("helpBtn").onclick=()=>{$("help").classList.toggle("hidden")};
+// REAL 3D SCENE — Three.js with animated ocean geometry, hulls and water.
+const sceneHost=$("scene");
+try{
+const T=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(sceneHost.clientWidth,sceneHost.clientHeight);renderer.outputColorSpace=T.SRGBColorSpace;sceneHost.prepend(renderer.domElement);
+const scene=new T.Scene();scene.fog=new T.Fog(0x163b4b,22,65);scene.background=new T.Color(0x174756);
+const camera=new T.PerspectiveCamera(44,sceneHost.clientWidth/sceneHost.clientHeight,.1,100);camera.position.set(13,11,18);camera.lookAt(0,0,0);
+scene.add(new T.HemisphereLight(0xc9e6f4,0x263e48,2.4));
+const light=new T.DirectionalLight(0xffdfb8,2.5);light.position.set(-5,15,7);scene.add(light);
+const geo=new T.PlaneGeometry(45,45,90,90);geo.rotateX(-Math.PI/2);const water=new T.Mesh(geo,new T.MeshStandardMaterial({color:0x1b6775,metalness:.5,roughness:.18,transparent:true,opacity:.92,side:T.DoubleSide}));scene.add(water);const pos=geo.attributes.position;
+const fleetGroup=new T.Group();scene.add(fleetGroup);
+function boat(x,z,scale,col){const g=new T.Group();const mat=new T.MeshStandardMaterial({color:col,metalness:.7,roughness:.29});const hull=new T.Mesh(new T.BoxGeometry(1.3*scale,.35*scale,3.8*scale),mat);hull.position.y=.4*scale;g.add(hull);const bow=new T.Mesh(new T.ConeGeometry(.65*scale,1.4*scale,4),mat);bow.rotation.x=Math.PI/2;bow.position.set(0,.4*scale,-2.4*scale);g.add(bow);const tower=new T.Mesh(new T.BoxGeometry(.8*scale,.6*scale,1.2*scale),mat);tower.position.set(0,.9*scale,.1*scale);g.add(tower);const mast=new T.Mesh(new T.CylinderGeometry(.025,.025,1.2,8),mat);mast.position.set(0,1.65*scale,.1*scale);g.add(mast);g.position.set(x,0,z);fleetGroup.add(g);return g}
+const boats=[boat(-5,-1,1.05,0xbec5c3),boat(2,2,.8,0x899ca1),boat(6,-4,1.2,0xaab5b5)];
+const grid=new T.GridHelper(16,10,0x80b9bd,0x70adb0);grid.position.y=.13;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+function animate(ms){requestAnimationFrame(animate);const t=ms*.001;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,Math.sin(x*.75+t*2.2)*.38+Math.cos(z*.95-t*1.7)*.30+Math.sin((x+z)*.42+t*1.4)*.20+Math.cos((x-z)*.28-t*1.1)*.14)}pos.needsUpdate=true;geo.computeVertexNormals();boats.forEach((g,i)=>{g.position.y=Math.sin(t*2+i*2.1)*.34;g.rotation.z=Math.sin(t*1.6+i)*.08;g.rotation.x=Math.cos(t*1.8+i*.7)*.06});grid.position.y=.16+Math.sin(t*1.9)*.10;grid.rotation.y=Math.sin(t*.35)*.03;renderer.render(scene,camera)}requestAnimationFrame(animate);
+window.addEventListener("resize",()=>{const w=sceneHost.clientWidth,h=sceneHost.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});
+}catch(e){const t=document.createElement("p");t.style.cssText="position:absolute;bottom:0;padding:10px;color:#fff";t.textContent="3D-grafiikka ei latautunut; peliruudukko toimii silti.";sceneHost.appendChild(t)}
+</script></body></html>
