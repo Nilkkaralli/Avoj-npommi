@@ -29,7 +29,7 @@
 <label>PELAAJIEN MÄÄRÄ</label>
 <select id="count"><option value="2">02 — minä + yksi tietokone</option><option value="3">03 — minä + kaksi tietokonetta</option></select>
 <button class="btn" id="create">ALOITA DEMO</button>
-<p class="muted">Tämä demo toimii omassa selaimessasi, ilman pelikutsua tai kirjautumista.</p></div>
+<p class="muted">Tämä demo toimii omassa selaimessasi, ilman pelikutsua tai kirjautumista. Androidilla värinä: laukaisu lyhyt, osuma pidempi, upotus kolmoisvärinä. iPhone-Safari ei tue selaimen ohjelmoitavaa värinää.</p></div>
 <div id="game" class="hidden"><h2>PELITILANNE</h2><button class="btn" id="restart">UUSI PELI</button>
 <h2>VALITSE VASTUSTAJA</h2><div id="targets" class="targets"></div>
 <div class="flex"><h2 id="boardTitle">KOHTEEN RUUDUT</h2><button class="btn gray" id="zoomBoard" type="button" aria-pressed="false">SUURENNA RUUTUA +</button></div>
@@ -48,8 +48,12 @@ function alive(p){return p.fleet.flat().some(c=>!p.shots.some(s=>s.cell===c))}
 function stats(i){const fired=players.flatMap(v=>v.shots.filter(q=>q.by===i));const hits=fired.filter(q=>q.hit).length;let sunk=0;for(const enemy of players){for(const ship of enemy.fleet){const hitsOnShip=enemy.shots.filter(q=>ship.includes(q.cell));if(hitsOnShip.length===ship.length&&hitsOnShip.at(-1)?.by===i)sunk++}}let winner=players.filter(alive).length===1?players.findIndex(alive):-1;return{hits,sunk,shots:fired.length,accuracy:fired.length?Math.round(hits*100/fired.length):0,points:10*hits+50*sunk+(winner===i?100:0)}}
 function nextTurn(){if(players.filter(alive).length<2){running=false;return}do{turn=(turn+1)%players.length}while(!alive(players[turn]))}
 function splash(){const s=$("splash");s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
+function vibration(kind){if(typeof navigator.vibrate!=="function")return false;try{return navigator.vibrate(kind==="sunk"?[40,50,180,60,220]:kind==="hit"?[45,60,220]:40)}catch{return false}}
 function shoot(by,victim,cell){if(!running||turn!==by||by===victim||!alive(players[victim])||players[victim].shots.some(q=>q.cell===cell))return false;
-const hit=players[victim].fleet.flat().includes(cell);players[victim].shots.push({cell,hit,by});if(hit)splash();nextTurn();return true}
+const hit=players[victim].fleet.flat().includes(cell);players[victim].shots.push({cell,hit,by});
+const sunk=hit&&players[victim].fleet.some(ship=>ship.includes(cell)&&ship.every(c=>players[victim].shots.some(q=>q.cell===c)));
+if(by===0)vibration(sunk?"sunk":hit?"hit":"fire");
+if(hit)splash();nextTurn();return true}
 function enemyChoice(i){const candidates=players.map((v,j)=>({v,j})).filter(o=>o.j!==i&&alive(o.v));if(!candidates.length)return null;const t=candidates[rand(candidates.length)];const used=new Set(t.v.shots.map(q=>q.cell));
 const hits=t.v.shots.filter(q=>q.hit&&!t.v.fleet.some(ship=>ship.every(c=>t.v.shots.some(s=>s.cell===c))&&ship.includes(q.cell)));
 const options=[];for(const q of hits){const x=q.cell%10,y=Math.floor(q.cell/10);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<10&&ny>=0&&ny<10&&!used.has(ny*10+nx))options.push(ny*10+nx)}}
