@@ -1,14 +1,20 @@
-<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#071821"><title>AIR DODGE 75 • CURVED CANYON 3.3</title>
+<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#071821"><title>AIR DODGE 75 • CANYON + SANTA 3.4</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081822;color:#f5fbfb;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;touch-action:none}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#07182499,transparent 35%,transparent 72%,#07182466)}.hud{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:max(19px,env(safe-area-inset-left));right:max(19px,env(safe-area-inset-right));display:flex;align-items:flex-start;justify-content:space-between;text-shadow:0 2px 6px #000}.brand{font-weight:900;letter-spacing:2px;font-size:clamp(16px,2.7vw,25px)}.gold{color:#ffcb78}.small{font-size:clamp(9px,1.3vw,12px);letter-spacing:2px;color:#c3d9dc}.score{text-align:right;font-size:clamp(22px,4vw,36px);font-weight:900;font-variant-numeric:tabular-nums}.hearts{color:#ffba8d;font-size:15px;letter-spacing:4px}.overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:10;background:#061620cf;backdrop-filter:blur(8px);padding:10px 24px}.panel{text-align:center;width:min(95vw,560px);padding:clamp(13px,3vw,30px);border:1px solid #8aa6a866;border-radius:20px;background:#102d38e8;box-shadow:0 18px 70px #000a}.panel h1{font-size:clamp(31px,6.3vw,60px);letter-spacing:3px;margin:6px 0}.panel p{font-size:clamp(12px,1.7vw,15px);line-height:1.55;color:#d4e4e6;margin:8px auto 16px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{background:#ffbf69;color:#12242e;border:0;border-radius:10px;padding:12px 19px;min-height:44px;font-weight:900;letter-spacing:1px;cursor:pointer}button.secondary{color:#eaf9fa;border:1px solid #87b2b970;background:#31515c}.note{font-size:11px;color:#b1c9ca;margin-top:12px}.hidden{display:none!important}.count{position:fixed;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;color:#ffd69c;text-shadow:0 6px 25px #000b,0 0 70px #fd9c47aa;font-size:min(26vw,150px);font-weight:900}.bottom{position:fixed;z-index:4;bottom:max(10px,env(safe-area-inset-bottom));left:20px;right:20px;display:flex;justify-content:space-between;align-items:end;gap:20px;pointer-events:none;text-shadow:0 2px 5px #000;font-size:11px;letter-spacing:1px}.pause{pointer-events:auto;background:#173643dd;color:#e5f4f4;border:1px solid #99b5b566;padding:7px 12px;min-height:36px;font-size:11px;margin-top:8px}.speed{text-align:right}.bar{height:3px;width:100px;background:#fffffe50;margin-top:5px}.bar i{display:block;width:60%;height:100%;background:#ffbf69}#damage{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle,#fff1ad55,#fa573d66 52%,transparent);opacity:0}.rotate{display:none;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:8;padding:8px 18px;background:#092733ed;border:1px solid #fdbd8c99;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}@media(orientation:portrait){.rotate{display:block}}@media(max-height:420px){.panel{padding:10px 16px}.panel h1{font-size:30px}.panel p{margin:5px auto 10px}.note{margin-top:5px}.actions button{min-height:40px;padding:7px 13px}.brand{font-size:16px}}
 
 .leaderboard{margin:10px auto 0;max-width:350px;border-top:1px solid #8eabb858;padding-top:8px}.leaderboard h3{margin:2px 0 5px;font-size:12px;letter-spacing:2px;color:#ffce85}.leaderboard .topline{display:flex;justify-content:space-between;font-size:11px;padding:2px 8px;color:#e3edef}.leaderboard .topline:nth-child(even){background:#35556455}.hud .sound{pointer-events:auto;background:#143d4ccf;color:#f5fbfb;border:1px solid #a3bcc061;min-height:32px;padding:5px 10px;font-size:10px;margin-top:8px}.notice{position:fixed;z-index:7;left:50%;top:32%;transform:translateX(-50%);color:#fff3c8;font-weight:900;font-size:clamp(16px,2.7vw,23px);text-shadow:0 2px 8px #082333,0 0 28px #ffae55;pointer-events:none;white-space:nowrap}.panel{max-height:calc(100dvh - 16px);overflow-y:auto}@media(max-height:400px){.leaderboard .topline{font-size:10px;padding:1px 8px}.leaderboard{margin-top:5px}.leaderboard h3{margin-bottom:2px}}
+
+.modepicker{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:8px auto 10px}
+.modepicker button{padding:9px 13px;font-size:12px;min-height:39px;background:#1f4250;color:#d4eef1;border:1px solid #7996a98a}
+.modepicker button.selected{background:#ffbf69;border-color:#fff0d6;color:#10242e}
+@media(max-height:420px){.modepicker{margin:4px auto}.modepicker button{min-height:34px;padding:6px 10px;font-size:11px}}
 </style></head><body><canvas id="scene"></canvas><div class="shade"></div>
 <div class="hud"><div><div class="small">CINEMATIC 3D / CANYON RUN</div><div class="brand">AIR DODGE <span class="gold">75</span></div><div id="phase" class="small">KALLISTA · VÄISTÄ · SELVIYDY</div><button id="pause" class="pause hidden">TAUKO II</button><button id="sound" class="sound">ÄÄNET ✓</button></div><div style="text-align:right"><div class="small">PISTEET</div><div class="score" id="score">00000</div><div class="hearts" id="hearts">♥ ♥ ♥</div><div class="small" id="best">ENNÄTYS 0</div></div></div>
 <div class="bottom"><div id="controls">↔ KALLISTA PUHELINTA TAI VEDÄ SORMELLA</div><div class="speed"><div id="speed">420 KM/H</div><div class="bar"><i id="bar"></i></div></div></div><div class="count hidden" id="count">6</div><div class="notice hidden" id="notice"></div><div id="damage"></div><div class="rotate">↻ Käännä iPhone vaakasuoraan</div>
-<div class="overlay" id="overlay"><div class="panel"><div class="small gold">AIR / ARCADE 1975</div><h1 id="title">AIR DODGE <span class="gold">75</span></h1><p id="message">Ohjaa 3D-hävittäjää kanjonissa. Seuraa mutkittelevaa kanjonia, väistä drooneja ja kiviä sekä kerää bonusrenkaita. Ohjaa kallistamalla iPhonea tai vetämällä sormella. Aloituslaskenta kestää 6 sekuntia.</p><div class="actions"><button id="start">ALOITA · 6 S</button><button id="sensor" class="secondary">AKTIVOI KALLISTUS</button></div><div class="leaderboard" id="leaderboard"></div><div class="note" id="sensorInfo">iPhonen liikeanturi tarvitsee luvan. Kosketusohjaus toimii aina.</div></div></div>
+<div class="overlay" id="overlay"><div class="panel"><div class="small gold">AIR / ARCADE 1975</div><h1 id="title">AIR DODGE <span class="gold">75</span></h1><p id="message">Ohjaa 3D-hävittäjää kanjonissa. Seuraa mutkittelevaa kanjonia, väistä drooneja ja kiviä sekä kerää bonusrenkaita. Ohjaa kallistamalla iPhonea tai vetämällä sormella. Aloituslaskenta kestää 6 sekuntia.</p><div class="modepicker"><button id="chooseCanyon" class="selected" type="button">✈ KANJONILENTO</button><button id="chooseSanta" type="button">🎅 JOULUPUKIN KAHDEKSIKKO</button></div><div class="actions"><button id="start">ALOITA · 6 S</button><button id="sensor" class="secondary">AKTIVOI KALLISTUS</button></div><div class="leaderboard" id="leaderboard"></div><div class="note" id="sensorInfo">iPhonen liikeanturi tarvitsee luvan. Kosketusohjaus toimii aina.</div></div></div>
 <script type="module">
 import * as T from "./vendor/three.module.js";
+import {createSantaMode} from "./santa-mode.js";
 const $=s=>document.getElementById(s);
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas:$("scene"),antialias:true,powerPreference:"high-performance"});}catch(e){$("message").textContent="WebGL 3D ei käynnistynyt: "+e.message;$("start").disabled=true;throw e}
@@ -85,6 +91,7 @@ for(let i=0;i<18;i++){const g=new T.Group();for(let j=0;j<3;j++){const p=add(g,n
  g.position.set((Math.random()-.5)*95,20+Math.random()*18,-25-Math.random()*170);scene.add(g);clouds.push(g)}
 
 
+let selectedGame="canyon",santa=null;
 const obstacles=[],particles=[];let mode="menu",score=0,lives=3,best=0,countdown=6,elapsed=0,spawnTimer=.5,invulnerable=0,targetX=0,realX=0,drag=false,tilt=false,sensorSeen=false,zeroAngle=null,tiltX=0,keyboard=0,flash=0,shake=0,lastCount=7,noticeUntil=0,wallCooldown=0,elapsedSeconds=0;
 let top5=[];const scoreKey="air_dodge_75_top5";
 try{
@@ -131,7 +138,11 @@ function noiseBurst(duration=.35,vol=.14){
 }
 function audioFX(kind){
  if(!soundOn||!ac)return;
- if(kind==="hit"){tone(175,46,.65,.25,"sawtooth");noiseBurst(.65,.23)}
+ if(kind==="sleighhit"){tone(520,65,.66,.29,"sawtooth");noiseBurst(.65,.25);tone(720,190,.35,.17,"square");}
+ else if(kind==="santawhoosh"){tone(750,220,.19,.09,"triangle");noiseBurst(.16,.11)}
+ else if(kind==="santahoof"){tone(235,130,.095,.075,"triangle");tone(530,385,.12,.034)}
+ else if(kind==="santalap"){[659,784,880,1175].forEach((hz,i)=>setTimeout(()=>tone(hz,hz*1.25,.25,.13,"sine"),i*100))}
+ else if(kind==="hit"){tone(175,46,.65,.25,"sawtooth");noiseBurst(.65,.23)}
  else if(kind==="wall"){tone(250,55,.52,.19,"square");noiseBurst(.5,.2)}
  else if(kind==="ring"){tone(540,860,.19,.12);setTimeout(()=>tone(740,1200,.2,.08),85)}
  else if(kind==="near"){tone(400,165,.16,.08,"triangle");noiseBurst(.14,.08)}
@@ -140,14 +151,14 @@ function audioFX(kind){
  else if(kind==="end"){tone(290,110,.7,.12,"triangle")}
 }
 function audioUpdate(speed){
- if(!ac||!engineGain)return;const t=ac.currentTime,volume=soundOn&&mode==="playing"?.085:0.0001;
+ if(!ac||!engineGain)return;const t=ac.currentTime,volume=soundOn&&mode==="playing"&&selectedGame==="canyon"?.085:0.0001;
  engineGain.gain.setTargetAtTime(volume,t,.11);windGain.gain.setTargetAtTime(soundOn&&mode==="playing"?.14:.0001,t,.18);
  engineA.frequency.setTargetAtTime(61+speed*.19+Math.abs(plane.rotation.z)*40,t,.08);engineB.frequency.setTargetAtTime(102+speed*.26,t,.09);
 }
 $("sound").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("air_dodge_75_sound",soundOn?"on":"off")}catch(e){}setSoundButton();if(soundOn)activateAudio();else if(ac){engineGain?.gain.setTargetAtTime(.0001,ac.currentTime,.05);windGain?.gain.setTargetAtTime(.0001,ac.currentTime,.05)}};
 function announce(s,t){$("notice").textContent=s;$("notice").classList.remove("hidden");noticeUntil=t+1.35}
 
-function viewport(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener("resize",viewport);
+function viewport(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(santa){santa.camera.aspect=innerWidth/innerHeight;santa.camera.updateProjectionMatrix()}}addEventListener("resize",viewport);
 
 function resetObjects(){for(const o of obstacles)scene.remove(o.g);obstacles.length=0;for(const p of particles){scene.remove(p.m);p.m.material.dispose()}particles.length=0}
 const emberGeom=new T.IcosahedronGeometry(.13,0),smokeGeom=new T.IcosahedronGeometry(.9,1),ringGeom=new T.TorusGeometry(1.1,.09,7,32);
@@ -184,9 +195,37 @@ function saveFlight(){
  top5.push(entry);top5.sort((a,b)=>b.score-a.score);top5=top5.slice(0,5);renderTop();
  try{localStorage.setItem(scoreKey,JSON.stringify(top5));localStorage.setItem("air_dodge_75_cinematic_best",String(best))}catch(e){}
 }
-function start(){activateAudio();resetObjects();score=0;lives=3;progress=0;countdown=6;elapsed=0;elapsedSeconds=0;spawnTimer=.65;invulnerable=0;realX=0;targetX=0;lastCount=7;mode="countdown";$("score").textContent="00000";$("hearts").textContent="♥ ♥ ♥";$("overlay").classList.add("hidden");$("count").classList.remove("hidden");$("count").textContent="6";$("phase").textContent="MUTKAINEN KANJONI";$("notice").classList.add("hidden");updateTerrain(0);}
-function over(){if(mode==="over")return;mode="over";saveFlight();audioFX("end");$("title").textContent="LENTO PÄÄTTYI";$("message").textContent="Pisteet: "+Math.floor(score)+" · Top 5 tallennettu tähän puhelimeen. Uusi lento alkaa 6 sekunnissa.";$("start").textContent="UUSI LENTO · 6 S";$("overlay").classList.remove("hidden");$("pause").classList.add("hidden")}
+function start(){activateAudio();
+ if(selectedGame==="santa"){
+   santa.start();score=0;lives=3;countdown=6;lastCount=7;mode="countdown";targetX=0;drag=false;
+   $("score").textContent="00000";$("hearts").textContent="♥ ♥ ♥";$("overlay").classList.add("hidden");
+   $("count").classList.remove("hidden");$("count").textContent="6";$("phase").textContent="JOULUPUKIN KAHDEKSIKKO";
+   $("controls").textContent="↔ PYSY KAHDEN REITIN SISÄLLÄ · VÄISTÄ LIIKENNETTÄ";
+   $("notice").classList.add("hidden");$("pause").classList.add("hidden");
+   return;
+ }
+ $("controls").textContent="↔ KALLISTA PUHELINTA TAI VEDÄ SORMELLA";
+ resetObjects();score=0;lives=3;progress=0;countdown=6;elapsed=0;elapsedSeconds=0;spawnTimer=.65;invulnerable=0;realX=0;targetX=0;lastCount=7;mode="countdown";$("score").textContent="00000";$("hearts").textContent="♥ ♥ ♥";$("overlay").classList.add("hidden");$("count").classList.remove("hidden");$("count").textContent="6";$("phase").textContent="MUTKAINEN KANJONI";$("notice").classList.add("hidden");updateTerrain(0);}
+function over(){if(mode==="over")return;mode="over";if(selectedGame==="santa")renderSantaTop();else saveFlight();
+ audioFX("end");$("title").textContent=selectedGame==="santa"?"REKILENTO PÄÄTTYI":"LENTO PÄÄTTYI";
+ $("message").textContent="Pisteet: "+Math.floor(score)+" · Viisi parasta lentoa tallennetaan tähän puhelimeen. Uusi lento alkaa 6 sekunnissa.";$("start").textContent="UUSI LENTO · 6 S";$("overlay").classList.remove("hidden");$("pause").classList.add("hidden")}
 
+santa=createSantaMode({fx:audioFX,onNotice:(s)=>announce(s,performance.now()/1000),onFinish:()=>over()});
+santa.camera.aspect=innerWidth/innerHeight;santa.camera.updateProjectionMatrix();
+function renderSantaTop(){const el=$("leaderboard");el.replaceChildren();const h=document.createElement("h3");h.textContent="JOULUPUKIN HALL OF FAME · TOP 5";el.appendChild(h);
+ const scores=santa.getTop5(),high=scores[0]?.score||0;$("best").textContent="ENNÄTYS "+high;
+ for(let i=0;i<5;i++){const row=document.createElement("div");row.className="topline";const rank=document.createElement("span");rank.textContent=String(i+1).padStart(2,"0")+" / "+(scores[i]?scores[i].time:"—");const pts=document.createElement("span");pts.textContent=scores[i]?scores[i].score+" P":"—";row.append(rank,pts);el.appendChild(row)}}
+function chooseMode(next){
+ selectedGame=next;$("chooseCanyon").classList.toggle("selected",next==="canyon");$("chooseSanta").classList.toggle("selected",next==="santa");
+ $("title").innerHTML=next==="santa"?"JOULUPUKIN <span class='gold'>KAHDEKSIKKO</span>":"AIR DODGE <span class='gold'>75</span>";
+ $("message").textContent=next==="santa"?
+ "Ohjaa joulupukin rekeä ilmassa kahdeksikon muotoista rataa pitkin! Pysy hohtavan väylän sisällä, väistä 27 liikkujaa: hanhia, tontturekiä ja drooneja sekä vastaantulijoita. Kallista iPhonea tai vedä sormella.":
+ "Lennä mutkittelevassa 3D-kanjonissa. Väistä esteitä ja kerää renkaita. Kallista iPhonea tai vedä sormella.";
+ $("phase").textContent=next==="santa"?"JOULUPUKIN KAHDEKSIKKO":"CINEMATIC CANYON RUN";
+ $("start").textContent="ALOITA · 6 S";
+ if(next==="santa")renderSantaTop();else renderTop();
+}
+$("chooseCanyon").onclick=()=>chooseMode("canyon");$("chooseSanta").onclick=()=>chooseMode("santa");
 $("start").onclick=()=>{activateAudio();if(mode==="paused"){mode="playing";$("overlay").classList.add("hidden");$("pause").classList.remove("hidden")}else start()};
 $("pause").onclick=()=>{if(mode!=="playing")return;mode="paused";$("title").textContent="TAUKO";$("message").textContent="Lento on pysäytetty. Paina JATKA."; $("start").textContent="JATKA";$("overlay").classList.remove("hidden");$("pause").classList.add("hidden")};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="playing")$("pause").click()});
@@ -196,6 +235,23 @@ const view=$("scene");view.addEventListener("pointerdown",e=>{drag=true;view.set
 addEventListener("keydown",e=>{if(e.key==="ArrowLeft")keyboard=-1;if(e.key==="ArrowRight")keyboard=1});addEventListener("keyup",()=>keyboard=0);
 
 function update(dt,time){
+ if(selectedGame==="santa"){
+  let active=mode==="playing";
+  if(mode==="countdown"){
+   countdown-=dt;const shown=Math.max(1,Math.ceil(countdown));$("count").textContent=String(shown);
+   if(shown!==lastCount){lastCount=shown;audioFX("tick")}
+   if(countdown<=0){mode="playing";active=true;$("count").classList.add("hidden");$("pause").classList.remove("hidden");$("phase").textContent="🎅 REKILENTO · 27 KULKIJAA";audioFX("go");audioFX("santalap")}
+  }
+  const state=santa.update(dt,time,active,{drag,targetX,tilt,sensorSeen,tiltX,keyboard});
+  score=state.score;lives=state.lives;
+  $("score").textContent=String(score).padStart(5,"0");
+  $("hearts").textContent=Array.from({length:3},(_,k)=>k<lives?"♥":"♡").join(" ");
+  $("speed").textContent="KIERROS "+(state.lap+1);$("bar").style.width=Math.max(12,(state.progress%(Math.PI*2))/(Math.PI*2)*100)+"%";
+  if(time>noticeUntil)$("notice").classList.add("hidden");
+  flash=Math.max(0,flash-dt*3);$("damage").style.opacity=flash;
+  audioUpdate(0);
+  return;
+ }
  elapsedSeconds=time;
  let active=mode==="playing";
  const speed=active?30+Math.min(score*.016,27):8;
@@ -247,6 +303,6 @@ function update(dt,time){
  const km=Math.round(420+(active?Math.min(score*.13,230):0));$("speed").textContent=km+" KM/H";$("bar").style.width=Math.min(98,60+(km-420)*.15)+"%";
 }
 
-let last=0;function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(ms-last)/1000||.016));last=ms;update(dt,ms*.001);renderer.render(scene,camera)}requestAnimationFrame(frame);
-window.__airDodgeTest={snapshot:()=>({mode,score,lives,obstacles:obstacles.length,tilt,webgl:!!renderer,top5:top5.map(x=>x.score),progress,center:curveAt(progress-8),soundOn}),start,spawn,update,curveAt,renderTop};
+let last=0;function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(ms-last)/1000||.016));last=ms;update(dt,ms*.001);renderer.render(selectedGame==="santa"?santa.scene:scene,selectedGame==="santa"?santa.camera:camera)}requestAnimationFrame(frame);
+window.__airDodgeTest={snapshot:()=>({mode,selectedGame,score,lives,obstacles:obstacles.length,tilt,webgl:!!renderer,top5:(selectedGame==="santa"?santa.getTop5():top5).map(x=>x.score),progress,center:curveAt(progress-8),soundOn,santa:santa.snapshot()}),start,spawn,update,curveAt,renderTop,chooseMode};
 </script></body></html>
