@@ -210,7 +210,7 @@ function over(){if(mode==="over")return;mode="over";if(selectedGame==="santa")re
  audioFX("end");$("title").textContent=selectedGame==="santa"?"REKILENTO PÄÄTTYI":"LENTO PÄÄTTYI";
  $("message").textContent="Pisteet: "+Math.floor(score)+" · Viisi parasta lentoa tallennetaan tähän puhelimeen. Uusi lento alkaa 6 sekunnissa.";$("start").textContent="UUSI LENTO · 6 S";$("overlay").classList.remove("hidden");$("pause").classList.add("hidden")}
 
-santa=createSantaMode({fx:audioFX,onNotice:(s)=>announce(s,performance.now()/1000),onFinish:()=>over()});
+santa=createSantaMode({fx:audioFX,onNotice:(s)=>announce(s,performance.now()/1000),onFinish:(finalScore)=>{score=Math.floor(finalScore);over()}});
 santa.camera.aspect=innerWidth/innerHeight;santa.camera.updateProjectionMatrix();
 function renderSantaTop(){const el=$("leaderboard");el.replaceChildren();const h=document.createElement("h3");h.textContent="JOULUPUKIN HALL OF FAME · TOP 5";el.appendChild(h);
  const scores=santa.getTop5(),high=scores[0]?.score||0;$("best").textContent="ENNÄTYS "+high;
